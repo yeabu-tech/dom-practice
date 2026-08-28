@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 9 Homework</title>
+
+    <style>
+        /* General styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        section {
+            border: 1px solid gray;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Homework 3 */
+        .done {
+            text-decoration: line-through;
+        }
+
+        /* Homework 2 */
+        #mainImage {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Section 9 Homework</h1>
+
+
+    <!-- =========================
+         HOMEWORK 1
+    ========================== -->
+    <section>
+        <h2>1. Change Text and Color</h2>
+
+        <p id="message">This is the original text.</p>
+
+        <button onclick="changeText()">Change Text</button>
+
+        <button onclick="changeColor()">Change Color</button>
+    </section>
+
+
+    <!-- =========================
+         HOMEWORK 2
+    ========================== -->
+    <section>
+        <h2>2. Simple Image Gallery</h2>
+
+        <img id="mainImage" src="image1.jpg" alt="Main Image">
+
+        <br><br>
+
+        <button onclick="changeImage('image1.jpg')">
+            image1.jpg
+        </button>
+
+        <button onclick="changeImage('image2.jpg')">
+            image2.jpg
+        </button>
+
+        <button onclick="changeImage('image3.jpg')">
+            image3.jpg
+        </button>
+    </section>
+
+
+    <!-- =========================
+         HOMEWORK 3
+    ========================== -->
+    <section>
+        <h2>3. To-Do List</h2>
+
+        <ul>
+            <li onclick="toggleTask(this)">
+                Study JavaScript
+            </li>
+
+            <li onclick="toggleTask(this)">
+                Practice HTML
+            </li>
+
+            <li onclick="toggleTask(this)">
+                Practice CSS
+            </li>
+        </ul>
+    </section>
+
+
+    <!-- =========================
+         HOMEWORK 4
+    ========================== -->
+    <section>
+        <h2>4. Counter App</h2>
+
+        <h3 id="count">0</h3>
+
+        <button onclick="increase()">+</button>
+
+        <button onclick="decrease()">-</button>
+    </section>
+
+
+    <!-- =========================
+         HOMEWORK 5
+    ========================== -->
+    <section>
+        <h2>5. Next Sibling Item</h2>
+
+        <ul>
+            <li id="item1" onclick="findNextItem(this)">
+                Apple
+            </li>
+
+            <li onclick="findNextItem(this)">
+                Banana
+            </li>
+
+            <li onclick="findNextItem(this)">
+                Orange
+            </li>
+
+            <li onclick="findNextItem(this)">
+                Mango
+            </li>
+        </ul>
+
+        <p>
+            Click any item and check the result below:
+        </p>
+
+        <p id="result"></p>
+    </section>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+    <script>
+
+        /* =========================
+           HOMEWORK 1
+        ========================== */
+
+        function changeText() {
+            document.getElementById("message").textContent = "Hello";
+        }
+
+        function changeColor() {
+            document.getElementById("message").style.color = "red";
+        }
+
+
+        /* =========================
+           HOMEWORK 2
+        ========================== */
+
+        function changeImage(filename) {
+            document.getElementById("mainImage").src = filename;
+        }
+
+
+        /* =========================
+           HOMEWORK 3
+        ========================== */
+
+        function toggleTask(task) {
+            task.classList.toggle("done");
+        }
+
+
+        /* =========================
+           HOMEWORK 4
+        ========================== */
+
+        let count = 0;
+
+        function increase() {
+            count = count + 1;
+
+            document.getElementById("count").textContent = count;
+        }
+
+        function decrease() {
+
+            if (count > 0) {
+                count = count - 1;
+
+                document.getElementById("count").textContent = count;
+            }
+        }
+
+
+        /* =========================
+           HOMEWORK 5
+        ========================== */
+
+        function findNextItem(item) {
+
+            let nextItem = item.nextElementSibling;
+
+            if (nextItem) {
+                document.getElementById("result").textContent =
+                    "Next item: " + nextItem.textContent;
+            } else {
+                document.getElementById("result").textContent =
+                    "No more items";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
